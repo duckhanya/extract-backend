@@ -1,39 +1,39 @@
-import os
-import json
-import time
-import struct
-import random
-import hashlib
-import logging
-import threading
-import requests
-import uuid
-import re
+导入os模块
+导入json
+导入时间模块
+导入struct模块
+导入随机模块
+导入hashlib
+导入logging模块
+导入threading模块
+导入requests库
+导入uuid
+导入正则表达式
 
-from logging.handlers import RotatingFileHandler
-from flask import Flask, request, jsonify
-from flask_cors import CORS
-from flask_limiter import Limiter
-from flask_limiter.util import get_remote_address
+来自 logging。handlers的RotatingFileHandler
+从Flask导入Flask、request和jsonify模块
+来自flask_cors的CORS模块
+来自flask_limiter的Limiter模块
+来自 flask_limiter。利用的获取远程地址
 
 # ==========================================
 # 环境与日志配置 (安全版：不再硬编码密钥)
 # ==========================================
 # 部署到云端后，请在云平台的环境变量中设置这两个值，不要写在这里！
-SMSBULK_API_KEY = os.getenv("SMSBULK_API_KEY", "未配置环境变量")
-WEIYAN_APP_ID = os.getenv("WEIYAN_APP_ID", "05OEb5l89ei")
+SMSBULK_API_KEY = os.getenv(“SMSBULK_API_KEY”,"未配置环境变量")
+WEIYAN_APP_ID = os.getenv(“WEIYAN_APP_ID”，“05OEb5l89ei”)
 
-handler = RotatingFileHandler("server.log", maxBytes=5*1024*1024, backupCount=5, encoding='utf-8')
-formatter = logging.Formatter('%(asctime)s - %(levelname)s - %(message)s')
-handler.setFormatter(formatter)
+处理器 = RotatingFileHandler("服务器."日志", 最大字节数=1024*1024, 备份次数=5，编码='utf-8')RotatingFileHandler("服务器."日志", 最大字节数=1024*1024, 备份次数=5，编码=‘utf-8’)
+formatter = logging.格式化工具(
+处理程序。设置格式化器(格式化器)
 
-logger = logging.getLogger(__name__)
-logger.addHandler(handler)
-logger.addHandler(logging.StreamHandler()) 
-logger.setLevel(logging.INFO)
+logger = logging.获取日志记录器(__name__)
+记录器。添加处理器(处理程序)
+记录器。添加处理器（伐木。StreamHandler()）
+记录器。设置等级(伐木。信息)
 
 app = Flask(__name__)
-CORS(app, resources={r"/api/*": {"origins": "*"}}) 
+CORS（应用，资源=r“/apir“/api/*”：{“起源”: "*"}r“/api/*”：{“起源”: "*"}})
 
 limiter = Limiter(
     get_remote_address,
